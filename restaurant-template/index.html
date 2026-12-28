@@ -112,16 +112,16 @@ footer{background:var(--dark);color:#cdb9a4;padding:38px 0;text-align:center}
     <h2 style="font-size:2rem;margin:10px 0">احجز طاولتك في دقيقة</h2>
     <p style="color:var(--muted)">املأ النموذج واضغط تأكيد الحجز، وسيفتح واتساب برسالة جاهزة فيها بيانات حجزك لإرسالها للمطعم.</p>
     <ul class="info" id="contact">
-      <li><b>العنوان:</b> شارع الجامعة، الخرطوم</li>
-      <li><b>الهاتف:</b> <span dir="ltr">+249 900 000 000</span></li>
+      <li><b>العنوان:</b> 123 الشارع الرئيسي، مدينتك</li>
+      <li><b>الهاتف:</b> <span dir="ltr">+1 (555) 000-0000</span></li>
       <li><b>الدوام:</b> يوميًا 8 صباحًا – 11 مساءً</li>
-      <li><b>البريد:</b> hello@example.com</li>
+      <li><b>البريد:</b> hello@yourrestaurant.com</li>
     </ul>
   </div>
   <form id="bookForm">
     <div class="row">
       <div><label for="name">الاسم</label><input id="name" required placeholder="اسمك الكريم"></div>
-      <div><label for="phone">رقم الهاتف</label><input id="phone" required inputmode="tel" placeholder="09xxxxxxxx"></div>
+      <div><label for="phone">رقم الهاتف</label><input id="phone" required inputmode="tel" placeholder="+1 (555) 000-0000"></div>
     </div>
     <div class="row">
       <div><label for="date">التاريخ</label><input id="date" type="date" required></div>
@@ -140,7 +140,7 @@ footer{background:var(--dark);color:#cdb9a4;padding:38px 0;text-align:center}
   <p>دار الضيافة — مطعم وكافيه. جميع الحقوق محفوظة © 2026</p>
 </div></footer>
 
-<a class="wa" href="https://wa.me/249900000000" target="_blank" rel="noopener" aria-label="واتساب">واتساب</a>
+<a class="wa" href="https://wa.me/15550000000" target="_blank" rel="noopener" aria-label="واتساب">واتساب</a>
 
 <script>
 // ===== i18n: add a language by adding an entry to LANGS + its strings to EN (keyed by the Arabic source text) =====
@@ -163,7 +163,7 @@ const EN={
 "طهاة خبراء":"Expert chefs","فريق متمرس في المطبخ الشرقي والسوداني.":"A team experienced in Middle Eastern and Sudanese cuisine.",
 "جودة ثابتة":"Consistent quality","نفس الطعم الرائع في كل زيارة، بلا استثناء.":"The same great taste on every visit, without exception.",
 "الحجز والتواصل":"Booking & contact","احجز طاولتك في دقيقة":"Book your table in a minute","املأ النموذج واضغط تأكيد الحجز، وسيفتح واتساب برسالة جاهزة فيها بيانات حجزك لإرسالها للمطعم.":"Fill in the form and press confirm; WhatsApp will open with a ready-made message containing your booking details to send to the restaurant.",
-"العنوان:":"Address:","شارع الجامعة، الخرطوم":"University Street, Khartoum","الهاتف:":"Phone:","الدوام:":"Hours:","يوميًا 8 صباحًا – 11 مساءً":"Daily 8 AM – 11 PM","البريد:":"Email:",
+"العنوان:":"Address:","123 الشارع الرئيسي، مدينتك":"123 Main Street, Your City","الهاتف:":"Phone:","الدوام:":"Hours:","يوميًا 8 صباحًا – 11 مساءً":"Daily 8 AM – 11 PM","البريد:":"Email:",
 "الاسم":"Name","اسمك الكريم":"Your name","رقم الهاتف":"Phone number","التاريخ":"Date","عدد الضيوف":"Guests","ملاحظات (اختياري)":"Notes (optional)","طاولة قرب النافذة، كرسي أطفال…":"Table by the window, a child seat…",
 "تأكيد الحجز":"Confirm booking","فتحنا لك واتساب برسالة الحجز — اضغط إرسال هناك لإتمام الطلب.":"We opened WhatsApp with your booking message — press send there to complete your request.",
 "دار الضيافة — مطعم وكافيه. جميع الحقوق محفوظة © 2026":"Dar Al Diyafa — Restaurant & Café. All rights reserved © 2026",
@@ -213,7 +213,7 @@ function applyLang(l){
 document.getElementById('langToggle').addEventListener('click',()=>applyLang(lang==='ar'?'en':'ar'));
 applyLang(lang);
 // رقم واتساب المطعم — يُستبدل برقم العميل الحقيقي عند التخصيص
-const WHATSAPP_NUMBER='249900000000';
+const WHATSAPP_NUMBER='15550000000';
 document.getElementById('bookForm').addEventListener('submit',e=>{
  e.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
