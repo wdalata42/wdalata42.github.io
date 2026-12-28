@@ -15,7 +15,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
 header{position:sticky;top:0;z-index:10;background:rgba(255,250,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
 .logo{font-weight:900;font-size:1.35rem}.logo span{color:var(--brand)}
-.links{display:flex;gap:22px;color:var(--muted);font-weight:600}.links a:hover{color:var(--brand)}
+.lang-btn{background:transparent;border:2px solid var(--brand);color:var(--brand);padding:10px 18px;border-radius:999px;font-weight:800;cursor:pointer;font:inherit}.lang-btn:hover{background:var(--brand);color:#fff}.links{display:flex;gap:22px;color:var(--muted);font-weight:600}.links a:hover{color:var(--brand)}
 .btn{display:inline-block;background:var(--brand);color:#fff;padding:12px 24px;border-radius:999px;font-weight:800;border:0;cursor:pointer;transition:.2s}
 .btn:hover{background:#93430f;transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--brand);border:2px solid var(--brand)}
 .hero{padding:72px 0 56px;background:radial-gradient(700px 380px at 85% 0%,#ffe3bd,transparent),radial-gradient(600px 340px at 0% 100%,#ffd9c2,transparent)}
@@ -54,6 +54,7 @@ footer{background:var(--dark);color:#cdb9a4;padding:38px 0;text-align:center}
 <header><div class="wrap nav">
   <a class="logo" href="#">دار <span>الضيافة</span></a>
   <nav class="links"><a href="#menu">المنيو</a><a href="#gallery">المعرض</a><a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#booking">الحجز</a><a href="#contact">تواصل</a></nav>
+  <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">English</button>
   <a class="btn" href="#booking">احجز طاولة</a>
 </div></header>
 
@@ -142,27 +143,85 @@ footer{background:var(--dark);color:#cdb9a4;padding:38px 0;text-align:center}
 <a class="wa" href="https://wa.me/249900000000" target="_blank" rel="noopener" aria-label="واتساب">واتساب</a>
 
 <script>
+// ===== i18n: add a language by adding an entry to LANGS + its strings to EN (keyed by the Arabic source text) =====
+const LANGS={ar:{dir:'rtl',toggle:'English'},en:{dir:'ltr',toggle:'العربية'}};
+const EN={
+"دار":"Dar","الضيافة":"Al Diyafa","المنيو":"Menu","المعرض":"Gallery","من نحن":"About","خدماتنا":"Services","الحجز":"Booking","تواصل":"Contact","احجز طاولة":"Book a table",
+"مطعم وكافيه عائلي":"Family restaurant & café","نكهة أصيلة…":"Authentic flavour…","وضيافة":"and hospitality","تليق بيك":"you deserve",
+"أطباق شرقية وسودانية تُحضَّر طازجة كل يوم، قهوة مختصة، وأجواء هادئة للعائلة والأصدقاء. احجز طاولتك في دقيقة، أو اطلب توصيلًا لباب بيتك.":"Eastern and Sudanese dishes prepared fresh every day, specialty coffee, and a calm atmosphere for family and friends. Book your table in a minute, or order delivery to your door.",
+"احجز الآن":"Book now","شوف المنيو":"See the menu","منيو":"Menu","أطباق ومشروبات بأسعار واضحة":"Dishes and drinks with clear prices","واتساب":"WhatsApp","حجز مباشر برسالة جاهزة":"Direct booking with a ready-made message","موبايل":"Mobile","تصميم متجاوب وسريع":"Responsive, fast design",
+"طبق اليوم: ملاح تقليه بالكسرة":"Dish of the day: Tagaliya with Kisra","يُقدَّم مع سلطة وشطة خضراء ومشروب طبيعي.":"Served with salad, green chilli and a natural drink.",
+"كل اللي تحتاجه في مكان واحد":"Everything you need in one place","قالب جاهز للتخصيص: غيّر الاسم والألوان والمنيو، ويبقى موقع مطعمك جاهزًا.":"A ready-to-customise template: change the name, colours and menu, and your restaurant site is ready.",
+"صالة عائلية":"Family dining hall","جلسات مريحة ومكيفة، وأقسام خاصة للعائلات والمناسبات الصغيرة.":"Comfortable air-conditioned seating, with private sections for families and small occasions.",
+"توصيل سريع":"Fast delivery","اطلب عبر واتساب ويصلك طلبك ساخنًا لباب بيتك.":"Order via WhatsApp and your food arrives hot at your door.",
+"كافيه مختص":"Specialty café","قهوة عربية وإسبريسو وحلويات شرقية تُخبز يوميًا في مطبخنا.":"Arabic coffee, espresso and Eastern sweets baked daily in our kitchen.",
+"أطباقنا الأكثر طلبًا":"Our most-ordered dishes","أسعار تجريبية للعرض، تُستبدل بأسعار مطعمك الفعلية عند التخصيص.":"Sample prices for display, replaced with your restaurant's real prices on customisation.",
+"من مطبخنا إلى طاولتك":"From our kitchen to your table","صور عرض من مكتبة صور قوقل/Unsplash، تُستبدل بصور أطباق مطعمك الحقيقية عند التخصيص.":"Display photos from Unsplash, replaced with photos of your real dishes on customisation.",
+"ملاح تقليه بالكسرة":"Tagaliya with Kisra","طبقنا الأشهر":"Our signature dish","شية ضأن على الفحم":"Charcoal-grilled lamb","تُشوى عند الطلب":"Grilled to order","قهوة وحلويات":"Coffee & sweets","ختام يليق بالضيافة":"A fitting finish to your visit",
+"حكاية تبدأ من المطبخ":"A story that starts in the kitchen","نقدّم وصفات عائلية بمكونات محلية طازجة، وفريق يعتبر كل زبون ضيفًا في بيته. (نص تجريبي يُستبدل بقصة مطعمك)":"We serve family recipes with fresh local ingredients, by a team that treats every guest as a guest in its own home. (Sample text, replaced with your restaurant's story)",
+"مكونات طازجة":"Fresh ingredients","خضار ولحوم من موردين محليين كل صباح.":"Vegetables and meat from local suppliers every morning.",
+"طهاة خبراء":"Expert chefs","فريق متمرس في المطبخ الشرقي والسوداني.":"A team experienced in Eastern and Sudanese cuisine.",
+"جودة ثابتة":"Consistent quality","نفس الطعم الرائع في كل زيارة، بلا استثناء.":"The same great taste on every visit, without exception.",
+"الحجز والتواصل":"Booking & contact","احجز طاولتك في دقيقة":"Book your table in a minute","املأ النموذج واضغط تأكيد الحجز، وسيفتح واتساب برسالة جاهزة فيها بيانات حجزك لإرسالها للمطعم.":"Fill in the form and press confirm; WhatsApp will open with a ready-made message containing your booking details to send to the restaurant.",
+"العنوان:":"Address:","شارع الجامعة، الخرطوم":"University Street, Khartoum","الهاتف:":"Phone:","الدوام:":"Hours:","يوميًا 8 صباحًا – 11 مساءً":"Daily 8 AM – 11 PM","البريد:":"Email:",
+"الاسم":"Name","اسمك الكريم":"Your name","رقم الهاتف":"Phone number","التاريخ":"Date","عدد الضيوف":"Guests","ملاحظات (اختياري)":"Notes (optional)","طاولة قرب النافذة، كرسي أطفال…":"Table by the window, a child seat…",
+"تأكيد الحجز":"Confirm booking","فتحنا لك واتساب برسالة الحجز — اضغط إرسال هناك لإتمام الطلب.":"We opened WhatsApp with your booking message — press send there to complete your request.",
+"دار الضيافة — مطعم وكافيه. جميع الحقوق محفوظة © 2026":"Dar Al Diyafa — Restaurant & Café. All rights reserved © 2026",
+"صالة مطعم":"Restaurant hall","توصيل طعام":"Food delivery","قهوة مختصة":"Specialty coffee","طبق رئيسي":"Main dish","مشويات على الفحم":"Charcoal grills","كافيه":"Café","مكونات طازجة":"Fresh ingredients","طاهٍ في المطبخ":"Chef in the kitchen","تقديم أنيق للأطباق":"Elegant dish presentation"};
+const TITLES={ar:"دار الضيافة | قالب موقع مطعم وكافيه",en:"Dar Al Diyafa | Restaurant & Café Website Template"};
+const DESCS={ar:"قالب موقع عربي احترافي ومتجاوب للمطاعم والكافيهات: منيو، معرض، حجز عبر واتساب وتواصل.",en:"A professional, responsive multilingual website template for restaurants and cafés: menu, gallery, WhatsApp booking and contact."};
 const menu=[
- {n:"ملاح تقليه بالكسرة",d:"ويكة باللحم المفروم مع كسرة طرية وسلطة",p:"4,500 ج",t:"الأكثر طلبًا",i:"https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80&auto=format&fit=crop"},
- {n:"شية ضأن مشوية",d:"قطع ضأن متبلة على الفحم مع بطاطس وصوص",p:"7,000 ج",t:"",i:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80&auto=format&fit=crop"},
- {n:"فراخ مشوي بالأعشاب",d:"نصف فرخة مشوية مع أرز مبهر وخضار سوتيه",p:"5,500 ج",t:"",i:"https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=800&q=80&auto=format&fit=crop"},
- {n:"فتة لحم بالزبادي",d:"طبقات خبز محمص وأرز ولحم وصوص زبادي بالثوم",p:"4,000 ج",t:"جديد",i:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&q=80&auto=format&fit=crop"},
- {n:"عصيدة بالتقلية",d:"عصيدة دخن تقليدية مع ملاح تقليه غني",p:"3,500 ج",t:"",i:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80&auto=format&fit=crop"},
- {n:"كنافة نابلسية",d:"كنافة بالجبن وقطر خفيف وفستق حلبي",p:"2,500 ج",t:"حلو",i:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&q=80&auto=format&fit=crop"}
+ {n:{ar:"ملاح تقليه بالكسرة",en:"Tagaliya with Kisra"},d:{ar:"ويكة باللحم المفروم مع كسرة طرية وسلطة",en:"Okra stew with minced meat, soft kisra and salad"},p:{ar:"4,500 ج",en:"SDG 4,500"},t:{ar:"الأكثر طلبًا",en:"Most ordered"},i:"https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80&auto=format&fit=crop"},
+ {n:{ar:"شية ضأن مشوية",en:"Grilled lamb"},d:{ar:"قطع ضأن متبلة على الفحم مع بطاطس وصوص",en:"Seasoned lamb pieces over charcoal with potatoes and sauce"},p:{ar:"7,000 ج",en:"SDG 7,000"},t:{ar:"",en:""},i:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80&auto=format&fit=crop"},
+ {n:{ar:"فراخ مشوي بالأعشاب",en:"Herb-grilled chicken"},d:{ar:"نصف فرخة مشوية مع أرز مبهر وخضار سوتيه",en:"Half a grilled chicken with spiced rice and sautéed vegetables"},p:{ar:"5,500 ج",en:"SDG 5,500"},t:{ar:"",en:""},i:"https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=800&q=80&auto=format&fit=crop"},
+ {n:{ar:"فتة لحم بالزبادي",en:"Meat fattah with yoghurt"},d:{ar:"طبقات خبز محمص وأرز ولحم وصوص زبادي بالثوم",en:"Layers of toasted bread, rice, meat and garlic yoghurt sauce"},p:{ar:"4,000 ج",en:"SDG 4,000"},t:{ar:"جديد",en:"New"},i:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&q=80&auto=format&fit=crop"},
+ {n:{ar:"عصيدة بالتقلية",en:"Asida with Tagaliya"},d:{ar:"عصيدة دخن تقليدية مع ملاح تقليه غني",en:"Traditional millet asida with a rich tagaliya stew"},p:{ar:"3,500 ج",en:"SDG 3,500"},t:{ar:"",en:""},i:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80&auto=format&fit=crop"},
+ {n:{ar:"كنافة نابلسية",en:"Nabulsi kunafa"},d:{ar:"كنافة بالجبن وقطر خفيف وفستق حلبي",en:"Cheese kunafa with light syrup and Aleppo pistachio"},p:{ar:"2,500 ج",en:"SDG 2,500"},t:{ar:"حلو",en:"Sweet"},i:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&q=80&auto=format&fit=crop"}
 ];
-document.getElementById('menuGrid').innerHTML=menu.map(m=>`
+let lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||'ar';
+if(!LANGS[lang])lang='ar';
+const orig=new WeakMap();
+function renderMenu(){
+ document.getElementById('menuGrid').innerHTML=menu.map(m=>`
  <article class="card menu-card"><div>
-   <img class="ph" src="${m.i}" alt="${m.n}" loading="lazy"><h3>${m.n} ${m.t?`<span class="tag">${m.t}</span>`:''}</h3><p>${m.d}</p>
- </div><div class="price">${m.p}</div></article>`).join('');
+   <img class="ph" src="${m.i}" alt="${m.n[lang]}" loading="lazy"><h3>${m.n[lang]} ${m.t[lang]?`<span class="tag">${m.t[lang]}</span>`:''}</h3><p>${m.d[lang]}</p>
+ </div><div class="price">${m.p[lang]}</div></article>`).join('');
+}
+function applyLang(l){
+ lang=l;localStorage.setItem('lang',l);
+ document.documentElement.lang=l;document.documentElement.dir=LANGS[l].dir;
+ document.title=TITLES[l];
+ document.querySelector('meta[name=description]').content=DESCS[l];
+ document.getElementById('langToggle').textContent=LANGS[l].toggle;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{
+   if(!orig.has(n))orig.set(n,n.nodeValue);
+   const src=orig.get(n),key=src.trim();
+   if(EN[key])n.nodeValue=(l==='en')?src.replace(key,EN[key]):src;
+ });
+ document.querySelectorAll('[placeholder]').forEach(el=>{
+   if(!el.dataset.phAr)el.dataset.phAr=el.placeholder;
+   el.placeholder=(l==='en'&&EN[el.dataset.phAr])?EN[el.dataset.phAr]:el.dataset.phAr;
+ });
+ document.querySelectorAll('img[alt]').forEach(el=>{
+   if(!el.dataset.altAr)el.dataset.altAr=el.alt;
+   el.alt=(l==='en'&&EN[el.dataset.altAr])?EN[el.dataset.altAr]:el.dataset.altAr;
+ });
+ renderMenu();
+}
+document.getElementById('langToggle').addEventListener('click',()=>applyLang(lang==='ar'?'en':'ar'));
+applyLang(lang);
 // رقم واتساب المطعم — يُستبدل برقم العميل الحقيقي عند التخصيص
 const WHATSAPP_NUMBER='249900000000';
 document.getElementById('bookForm').addEventListener('submit',e=>{
  e.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
- const lines=['السلام عليكم، داير أحجز طاولة في دار الضيافة:',
-  'الاسم: '+v('name'),'الهاتف: '+v('phone'),'التاريخ: '+v('date'),'عدد الضيوف: '+v('guests')];
- if(v('notes')) lines.push('ملاحظات: '+v('notes'));
- window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(lines.join('\n')),'_blank');
+ const L=lang==='en'
+  ?['Hello, I would like to book a table at Dar Al Diyafa:','Name: '+v('name'),'Phone: '+v('phone'),'Date: '+v('date'),'Guests: '+v('guests')]
+  :['السلام عليكم، داير أحجز طاولة في دار الضيافة:','الاسم: '+v('name'),'الهاتف: '+v('phone'),'التاريخ: '+v('date'),'عدد الضيوف: '+v('guests')];
+ if(v('notes'))L.push((lang==='en'?'Notes: ':'ملاحظات: ')+v('notes'));
+ window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(L.join('\n')),'_blank');
  document.getElementById('okMsg').style.display='block';
 });
 </script>
