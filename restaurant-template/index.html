@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دار الضيافة | قالب موقع مطعم وكافيه</title>
+<meta name="description" content="قالب موقع عربي احترافي ومتجاوب للمطاعم والكافيهات: منيو، معرض، حجز عبر واتساب وتواصل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf3;--ink:#241a12;--muted:#75665a;--brand:#b3541e;--brand2:#e09f3e;--dark:#1d130c;--card:#fff;--line:#f0e2d3;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Cairo",system-ui,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(255,250,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+.logo{font-weight:900;font-size:1.35rem}.logo span{color:var(--brand)}
+.links{display:flex;gap:22px;color:var(--muted);font-weight:600}.links a:hover{color:var(--brand)}
+.btn{display:inline-block;background:var(--brand);color:#fff;padding:12px 24px;border-radius:999px;font-weight:800;border:0;cursor:pointer;transition:.2s}
+.btn:hover{background:#93430f;transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+.hero{padding:72px 0 56px;background:radial-gradient(700px 380px at 85% 0%,#ffe3bd,transparent),radial-gradient(600px 340px at 0% 100%,#ffd9c2,transparent)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.badge{display:inline-block;background:#ffe8d2;color:var(--brand);padding:4px 14px;border-radius:999px;font-weight:800;font-size:.9rem}
+h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.25;margin:16px 0}
+h1 em{color:var(--brand);font-style:normal}.lead{color:var(--muted);font-size:1.13rem;max-width:34rem}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.stats{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap}.stats b{font-size:1.5rem;display:block;color:var(--brand)}.stats small{color:var(--muted)}
+.hero-art{min-height:380px;border-radius:28px;background:linear-gradient(150deg,#e09f3e,#b3541e 55%,#6f2f0d);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:30px;box-shadow:0 24px 50px rgba(179,84,30,.28)}
+.hero-art .dish{font-size:5.2rem;line-height:1}.hero-art h3{margin:10px 0 4px;font-size:1.5rem}.hero-art p{margin:0;opacity:.9}
+section{padding:64px 0}.sec-head{text-align:center;max-width:38rem;margin:0 auto 38px}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:8px 0}.sec-head p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(36,26,18,.09)}
+.card .ico{font-size:2.2rem}.card img.ph{width:100%;height:180px;object-fit:cover;border-radius:14px;display:block}.menu-card img.ph{width:84px;height:84px;border-radius:14px;object-fit:cover;flex:none}.hero-art{background-image:linear-gradient(180deg,transparent 30%,rgba(29,19,12,.82)),url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&q=80&auto=format&fit=crop");background-size:cover;background-position:center}.card h3{margin:10px 0 6px}.card p{color:var(--muted);margin:0}
+.menu-card{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.price{color:var(--brand);font-weight:900;white-space:nowrap;font-size:1.1rem}
+.tag{font-size:.78rem;background:#fff1df;color:var(--brand);border-radius:999px;padding:2px 10px;font-weight:800}
+.about{background:var(--dark);color:#f7ead9}.about .sec-head p{color:#cdb9a4}
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:center}
+.about-grid .card{background:#2a1c11;border-color:#3d2917;color:#f7ead9}.about-grid .card p{color:#cdb9a4}
+.booking{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;gap:14px}
+label{font-weight:700;font-size:.95rem}input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fffdf9}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand2);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ok{display:none;background:#e9f7ee;color:#17663a;border-radius:12px;padding:12px 16px;font-weight:700}
+.info li{margin-bottom:12px;color:var(--muted)}.info b{color:var(--ink)}
+footer{background:var(--dark);color:#cdb9a4;padding:38px 0;text-align:center}
+.wa{position:fixed;bottom:20px;inset-inline-start:20px;background:#25d366;color:#fff;padding:12px 22px;border-radius:999px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.22);z-index:20}
+@media(max-width:860px){.nav{flex-wrap:wrap}.links{order:3;width:100%;gap:14px;flex-wrap:wrap;font-size:.95rem}.hero-grid,.booking{grid-template-columns:1fr}.grid,.about-grid{grid-template-columns:1fr}.hero{padding-top:44px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#">دار <span>الضيافة</span></a>
+  <nav class="links"><a href="#menu">المنيو</a><a href="#gallery">المعرض</a><a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#booking">الحجز</a><a href="#contact">تواصل</a></nav>
+  <a class="btn" href="#booking">احجز طاولة</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="badge">مطعم وكافيه عائلي</span>
+    <h1>نكهة أصيلة…<br>وضيافة <em>تليق بيك</em></h1>
+    <p class="lead">أطباق شرقية وسودانية تُحضَّر طازجة كل يوم، قهوة مختصة، وأجواء هادئة للعائلة والأصدقاء. احجز طاولتك في دقيقة، أو اطلب توصيلًا لباب بيتك.</p>
+    <div class="hero-cta"><a class="btn" href="#booking">احجز الآن</a><a class="btn ghost" href="#menu">شوف المنيو</a></div>
+    <div class="stats">
+      <div><b>منيو</b><small>أطباق ومشروبات بأسعار واضحة</small></div>
+      <div><b>واتساب</b><small>حجز مباشر برسالة جاهزة</small></div>
+      <div><b>موبايل</b><small>تصميم متجاوب وسريع</small></div>
+    </div>
+  </div>
+  <div class="hero-art"><h3>طبق اليوم: ملاح تقليه بالكسرة</h3><p>يُقدَّم مع سلطة وشطة خضراء ومشروب طبيعي.</p></div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="sec-head"><span class="badge">خدماتنا</span><h2>كل اللي تحتاجه في مكان واحد</h2><p>قالب جاهز للتخصيص: غيّر الاسم والألوان والمنيو، ويبقى موقع مطعمك جاهزًا.</p></div>
+  <div class="grid">
+    <article class="card"><img class="ph" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80&auto=format&fit=crop" alt="صالة مطعم" loading="lazy"><h3>صالة عائلية</h3><p>جلسات مريحة ومكيفة، وأقسام خاصة للعائلات والمناسبات الصغيرة.</p></article>
+    <article class="card"><img class="ph" src="https://images.unsplash.com/photo-1526367790999-0150786686a2?w=800&q=80&auto=format&fit=crop" alt="توصيل طعام" loading="lazy"><h3>توصيل سريع</h3><p>اطلب عبر واتساب ويصلك طلبك ساخنًا لباب بيتك.</p></article>
+    <article class="card"><img class="ph" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80&auto=format&fit=crop" alt="قهوة مختصة" loading="lazy"><h3>كافيه مختص</h3><p>قهوة عربية وإسبريسو وحلويات شرقية تُخبز يوميًا في مطبخنا.</p></article>
+  </div>
+</div></section>
+
+<section id="menu" style="background:#fff6ea"><div class="wrap">
+  <div class="sec-head"><span class="badge">المنيو</span><h2>أطباقنا الأكثر طلبًا</h2><p>أسعار تجريبية للعرض، تُستبدل بأسعار مطعمك الفعلية عند التخصيص.</p></div>
+  <div class="grid" id="menuGrid"></div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="sec-head"><span class="badge">المعرض</span><h2>من مطبخنا إلى طاولتك</h2><p>صور عرض من مكتبة صور قوقل/Unsplash، تُستبدل بصور أطباق مطعمك الحقيقية عند التخصيص.</p></div>
+  <div class="grid">
+    <article class="card" style="text-align:center"><img class="ph" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80&auto=format&fit=crop" alt="طبق رئيسي" loading="lazy"><h3>ملاح تقليه بالكسرة</h3><p>طبقنا الأشهر</p></article>
+    <article class="card" style="text-align:center"><img class="ph" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80&auto=format&fit=crop" alt="مشويات على الفحم" loading="lazy"><h3>شية ضأن على الفحم</h3><p>تُشوى عند الطلب</p></article>
+    <article class="card" style="text-align:center"><img class="ph" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80&auto=format&fit=crop" alt="كافيه" loading="lazy"><h3>قهوة وحلويات</h3><p>ختام يليق بالضيافة</p></article>
+  </div>
+</div></section>
+
+<section id="about" class="about"><div class="wrap">
+  <div class="sec-head"><span class="badge">من نحن</span><h2>حكاية تبدأ من المطبخ</h2><p>نقدّم وصفات عائلية بمكونات محلية طازجة، وفريق يعتبر كل زبون ضيفًا في بيته. (نص تجريبي يُستبدل بقصة مطعمك)</p></div>
+  <div class="about-grid">
+    <article class="card"><img class="ph" src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800&q=80&auto=format&fit=crop" alt="مكونات طازجة" loading="lazy"><h3>مكونات طازجة</h3><p>خضار ولحوم من موردين محليين كل صباح.</p></article>
+    <article class="card"><img class="ph" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=800&q=80&auto=format&fit=crop" alt="طاهٍ في المطبخ" loading="lazy"><h3>طهاة خبراء</h3><p>فريق متمرس في المطبخ الشرقي والسوداني.</p></article>
+    <article class="card"><img class="ph" src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800&q=80&auto=format&fit=crop" alt="تقديم أنيق للأطباق" loading="lazy"><h3>جودة ثابتة</h3><p>نفس الطعم الرائع في كل زيارة، بلا استثناء.</p></article>
+  </div>
+</div></section>
+
+<section id="booking"><div class="wrap booking">
+  <div>
+    <span class="badge">الحجز والتواصل</span>
+    <h2 style="font-size:2rem;margin:10px 0">احجز طاولتك في دقيقة</h2>
+    <p style="color:var(--muted)">املأ النموذج واضغط تأكيد الحجز، وسيفتح واتساب برسالة جاهزة فيها بيانات حجزك لإرسالها للمطعم.</p>
+    <ul class="info" id="contact">
+      <li><b>العنوان:</b> شارع الجامعة، الخرطوم</li>
+      <li><b>الهاتف:</b> <span dir="ltr">+249 900 000 000</span></li>
+      <li><b>الدوام:</b> يوميًا 8 صباحًا – 11 مساءً</li>
+      <li><b>البريد:</b> hello@example.com</li>
+    </ul>
+  </div>
+  <form id="bookForm">
+    <div class="row">
+      <div><label for="name">الاسم</label><input id="name" required placeholder="اسمك الكريم"></div>
+      <div><label for="phone">رقم الهاتف</label><input id="phone" required inputmode="tel" placeholder="09xxxxxxxx"></div>
+    </div>
+    <div class="row">
+      <div><label for="date">التاريخ</label><input id="date" type="date" required></div>
+      <div><label for="guests">عدد الضيوف</label>
+        <select id="guests"><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+    </div>
+    <div><label for="notes">ملاحظات (اختياري)</label><textarea id="notes" rows="3" placeholder="طاولة قرب النافذة، كرسي أطفال…"></textarea></div>
+    <button class="btn" type="submit">تأكيد الحجز</button>
+    <div class="ok" id="okMsg">فتحنا لك واتساب برسالة الحجز — اضغط إرسال هناك لإتمام الطلب.</div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="logo" style="color:#fff">دار <span>الضيافة</span></div>
+  <p>دار الضيافة — مطعم وكافيه. جميع الحقوق محفوظة © 2026</p>
+</div></footer>
+
+<a class="wa" href="https://wa.me/249900000000" target="_blank" rel="noopener" aria-label="واتساب">واتساب</a>
+
+<script>
+const menu=[
+ {n:"ملاح تقليه بالكسرة",d:"ويكة باللحم المفروم مع كسرة طرية وسلطة",p:"4,500 ج",t:"الأكثر طلبًا",i:"https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80&auto=format&fit=crop"},
+ {n:"شية ضأن مشوية",d:"قطع ضأن متبلة على الفحم مع بطاطس وصوص",p:"7,000 ج",t:"",i:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80&auto=format&fit=crop"},
+ {n:"فراخ مشوي بالأعشاب",d:"نصف فرخة مشوية مع أرز مبهر وخضار سوتيه",p:"5,500 ج",t:"",i:"https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=800&q=80&auto=format&fit=crop"},
+ {n:"فتة لحم بالزبادي",d:"طبقات خبز محمص وأرز ولحم وصوص زبادي بالثوم",p:"4,000 ج",t:"جديد",i:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&q=80&auto=format&fit=crop"},
+ {n:"عصيدة بالتقلية",d:"عصيدة دخن تقليدية مع ملاح تقليه غني",p:"3,500 ج",t:"",i:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80&auto=format&fit=crop"},
+ {n:"كنافة نابلسية",d:"كنافة بالجبن وقطر خفيف وفستق حلبي",p:"2,500 ج",t:"حلو",i:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&q=80&auto=format&fit=crop"}
+];
+document.getElementById('menuGrid').innerHTML=menu.map(m=>`
+ <article class="card menu-card"><div>
+   <img class="ph" src="${m.i}" alt="${m.n}" loading="lazy"><h3>${m.n} ${m.t?`<span class="tag">${m.t}</span>`:''}</h3><p>${m.d}</p>
+ </div><div class="price">${m.p}</div></article>`).join('');
+// رقم واتساب المطعم — يُستبدل برقم العميل الحقيقي عند التخصيص
+const WHATSAPP_NUMBER='249900000000';
+document.getElementById('bookForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const lines=['السلام عليكم، داير أحجز طاولة في دار الضيافة:',
+  'الاسم: '+v('name'),'الهاتف: '+v('phone'),'التاريخ: '+v('date'),'عدد الضيوف: '+v('guests')];
+ if(v('notes')) lines.push('ملاحظات: '+v('notes'));
+ window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(lines.join('\n')),'_blank');
+ document.getElementById('okMsg').style.display='block';
+});
+</script>
+</body>
+</html>
