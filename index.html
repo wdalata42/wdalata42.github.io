@@ -4,53 +4,121 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عبدالله ودالعطا | مصمم ومطور مواقع ويب</title>
-<meta name="description" content="مصمم ومطور مواقع ويب وتطبيقات ويب سريعة ومتجاوبة مع الموبايل.">
+<meta name="description" content="أصمم وأطور مواقع ويب وتطبيقات ويب سريعة ومتجاوبة مع الموبايل تساعد الشركات على جذب العملاء.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#070d1a;--card:#0e1830;--line:#1d2c4d;--gold:#f5b82e;--text:#eef2f9;--muted:#a7b4ca;--blue:#4f8cff}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:#0b1220;color:#e8edf5;line-height:1.8}
-.wrap{max-width:960px;margin:auto;padding:24px}
-header{text-align:center;padding:64px 16px 40px}
-h1{font-size:2.4rem;color:#fff}
-.role{color:#f0b429;font-size:1.2rem;margin:8px 0}
-p.lead{color:#b9c4d6;max-width:640px;margin:16px auto}
-.btn{display:inline-block;background:#f0b429;color:#0b1220;font-weight:700;padding:12px 28px;border-radius:10px;text-decoration:none;margin:6px}
-.btn.alt{background:transparent;color:#f0b429;border:2px solid #f0b429}
-section{padding:32px 0}
-h2{color:#fff;margin-bottom:16px;border-right:4px solid #f0b429;padding-right:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:#131c30;border:1px solid #22304d;border-radius:14px;padding:20px}
-.card h3{color:#f0b429;margin-bottom:8px}
-.card a{color:#7db4ff;text-decoration:none}
-footer{text-align:center;color:#8fa0b8;padding:32px 0;font-size:.9rem}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.9;overflow-x:hidden}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(600px 400px at 85% -5%,rgba(245,184,46,.16),transparent 60%),radial-gradient(700px 500px at 5% 30%,rgba(79,140,255,.14),transparent 60%)}
+.wrap{max-width:1080px;margin:auto;padding:0 22px;position:relative}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-weight:900;font-size:1.3rem}.logo span{color:var(--gold)}
+nav a{color:var(--muted);text-decoration:none;margin-right:22px;font-weight:600}
+nav a:hover{color:var(--gold)}
+.hero{text-align:center;padding:70px 0 56px;animation:up .8s ease both}
+.badge{display:inline-block;background:rgba(245,184,46,.12);color:var(--gold);border:1px solid rgba(245,184,46,.4);padding:4px 18px;border-radius:999px;font-weight:700;font-size:.92rem}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:900;line-height:1.35;margin:20px 0 10px}
+h1 .hl{background:linear-gradient(90deg,var(--gold),#ffd97a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:680px;margin:0 auto 30px;font-size:1.12rem}
+.btn{display:inline-block;padding:14px 34px;border-radius:14px;font-weight:800;text-decoration:none;transition:.25s;margin:5px}
+.btn.gold{background:linear-gradient(135deg,var(--gold),#ffcf5c);color:#14100a;box-shadow:0 10px 30px rgba(245,184,46,.3)}
+.btn.gold:hover{transform:translateY(-3px)}
+.btn.ghost{border:2px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.stats{display:flex;justify-content:center;gap:44px;flex-wrap:wrap;margin-top:46px}
+.stat b{display:block;font-size:1.7rem;color:var(--gold)}
+.stat span{color:var(--muted);font-size:.95rem}
+section{padding:52px 0}
+h2{font-size:1.9rem;font-weight:900;text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:var(--muted);margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:linear-gradient(160deg,var(--card),#0a1428);border:1px solid var(--line);border-radius:20px;padding:28px;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(245,184,46,.55);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.icon{font-size:2rem;margin-bottom:12px}
+.card h3{margin-bottom:8px;font-size:1.2rem}
+.card p{color:var(--muted)}
+.card a{color:var(--gold);text-decoration:none;font-weight:800}
+.tag{display:inline-block;background:rgba(79,140,255,.14);color:#9dc0ff;border-radius:8px;padding:1px 12px;font-size:.85rem;font-weight:700;margin-bottom:12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;right:22px;background:var(--gold);color:#14100a;font-weight:900;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.step h3{margin:10px 0 6px}.step p{color:var(--muted)}
+.cta{text-align:center;background:linear-gradient(135deg,rgba(245,184,46,.14),rgba(79,140,255,.12));border:1px solid rgba(245,184,46,.35);border-radius:26px;padding:52px 26px}
+.cta h2{margin-bottom:12px}.cta p{color:var(--muted);margin-bottom:26px}
+footer{text-align:center;color:var(--muted);padding:36px 0 44px;border-top:1px solid var(--line);margin-top:30px}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media(max-width:640px){nav .links{display:none}.hero{padding:44px 0 40px}}
 </style>
 </head>
 <body>
+<div class="glow"></div>
 <div class="wrap">
-<header>
-<h1>عبدالله ودالعطا</h1>
-<div class="role">مصمم ومطور مواقع ويب وتطبيقات ويب</div>
-<p class="lead">أساعد الشركات وأصحاب المشاريع على بناء مواقع سريعة، متجاوبة مع جميع الشاشات، ومصممة لتحويل الزوار إلى عملاء. خريج علوم الحاسوب وتقنية المعلومات — جامعة النيلين.</p>
-<a class="btn" href="https://www.linkedin.com/in/wdalata42/">تواصل عبر LinkedIn</a>
-<a class="btn alt" href="mailto:wdalata242@gmail.com">راسلني بالبريد</a>
+<nav>
+<div class="logo">عبدالله <span>ودالعطا</span></div>
+<div class="links"><a href="#services">خدماتي</a><a href="#work">أعمالي</a><a href="#process">طريقة العمل</a><a href="#contact">تواصل</a></div>
+</nav>
+
+<header class="hero">
+<span class="badge">متاح لمشاريع جديدة</span>
+<h1>أبني لك موقعًا <span class="hl">سريعًا واحترافيًا</span><br>يحوّل الزوار إلى عملاء</h1>
+<p>أنا عبدالله ودالعطا، مصمم ومطور مواقع ويب وتطبيقات ويب. أساعد الشركات وأصحاب المشاريع على حضور رقمي قوي: تصميم عصري، سرعة عالية، وتجربة ممتازة على الموبايل والحاسوب.</p>
+<a class="btn gold" href="#contact">ابدأ مشروعك</a>
+<a class="btn ghost" href="#work">شاهد أعمالي</a>
+<div class="stats">
+<div class="stat"><b>+4</b><span>مشاريع منشورة</span></div>
+<div class="stat"><b>100%</b><span>تجاوب مع الموبايل</span></div>
+<div class="stat"><b>سرعة</b><span>أداء وتحميل خفيف</span></div>
+</div>
 </header>
-<section>
+
+<section id="services">
 <h2>خدماتي</h2>
+<p class="sub">حلول رقمية متكاملة من الفكرة حتى الإطلاق</p>
 <div class="grid">
-<div class="card"><h3>تصميم مواقع الشركات</h3><p>مواقع تعريفية احترافية تعرض خدماتك وتبني ثقة عملائك.</p></div>
-<div class="card"><h3>تطبيقات ويب</h3><p>تطبيقات ويب تفاعلية سريعة تعمل على الموبايل والحاسوب.</p></div>
-<div class="card"><h3>تحسين السرعة والتجاوب</h3><p>تطوير موقعك الحالي ليكون أسرع ومتوافقًا مع جميع الشاشات.</p></div>
+<div class="card"><div class="icon">🌐</div><h3>مواقع الشركات</h3><p>مواقع تعريفية احترافية تعرض خدماتك بوضوح وتبني ثقة عملائك من أول زيارة.</p></div>
+<div class="card"><div class="icon">💻</div><h3>تطبيقات ويب</h3><p>تطبيقات ويب تفاعلية سريعة وآمنة تعمل بسلاسة على جميع الأجهزة والمتصفحات.</p></div>
+<div class="card"><div class="icon">📱</div><h3>تجاوب كامل مع الموبايل</h3><p>تصميم يبدأ من شاشة الهاتف، لأن أغلب عملائك يتصفحون من الموبايل.</p></div>
+<div class="card"><div class="icon">⚡</div><h3>تحسين السرعة والأداء</h3><p>تطوير موقعك الحالي ليحمّل بسرعة ويحقق تجربة استخدام أفضل ونتائج أعلى.</p></div>
+<div class="card"><div class="icon">🎨</div><h3>تصميم واجهات عصرية</h3><p>واجهات أنيقة بهوية بصرية متناسقة تعكس احترافية علامتك التجارية.</p></div>
+<div class="card"><div class="icon">🛠️</div><h3>دعم وتطوير مستمر</h3><p>متابعة بعد الإطلاق: تحديثات، تحسينات، وإضافة مزايا جديدة حسب نمو عملك.</p></div>
 </div>
 </section>
-<section>
-<h2>من مشاريعي</h2>
+
+<section id="work">
+<h2>من أعمالي</h2>
+<p class="sub">مشاريع حقيقية منشورة يمكنك تجربتها الآن</p>
 <div class="grid">
-<div class="card"><h3>مولد BBAN</h3><p>مولد رقم BBAN للبنوك السودانية.</p><a href="https://wdalata42.github.io/bban-app/">عرض المشروع ←</a></div>
-<div class="card"><h3>أخبار العالم</h3><p>موقع أخبار بالعربية.</p><a href="https://wdalata42.github.io/akhbar-alalam/">عرض المشروع ←</a></div>
-<div class="card"><h3>WhatsNew</h3><p>تطبيق ويب لعرض الجديد.</p><a href="https://wdalata42.github.io/whatsnew/">عرض المشروع ←</a></div>
-<div class="card"><h3>Chat</h3><p>تطبيق محادثة عبر الويب.</p><a href="https://wdalata42.github.io/chat/">عرض المشروع ←</a></div>
+<div class="card"><span class="tag">تطبيق ويب</span><h3>مولد BBAN للبنوك السودانية</h3><p>أداة عملية لتوليد رقم BBAN للبنوك السودانية بواجهة بسيطة وسريعة.</p><a href="https://wdalata42.github.io/bban-app/">عرض المشروع ←</a></div>
+<div class="card"><span class="tag">موقع أخبار</span><h3>أخبار العالم</h3><p>موقع إخباري بالعربية بعرض واضح ومتجاوب مع جميع الشاشات.</p><a href="https://wdalata42.github.io/akhbar-alalam/">عرض المشروع ←</a></div>
+<div class="card"><span class="tag">تطبيق ويب</span><h3>WhatsNew</h3><p>تطبيق ويب لعرض الجديد بواجهة عصرية وتجربة استخدام سلسة.</p><a href="https://wdalata42.github.io/whatsnew/">عرض المشروع ←</a></div>
+<div class="card"><span class="tag">تطبيق ويب</span><h3>Chat</h3><p>تطبيق محادثة عبر الويب بتصميم نظيف ومتجاوب مع الموبايل.</p><a href="https://wdalata42.github.io/chat/">عرض المشروع ←</a></div>
 </div>
 </section>
-<footer>© عبدالله ودالعطا — تصميم وتطوير مواقع الويب<br>M</footer>
+
+<section id="process">
+<h2>طريقة العمل</h2>
+<p class="sub">خطوات واضحة من أول رسالة حتى إطلاق موقعك</p>
+<div class="steps">
+<div class="step"><h3>نفهم هدفك</h3><p>نتحدث عن نشاطك وعملائك وما تريد أن يحققه الموقع.</p></div>
+<div class="step"><h3>نصمم ونطور</h3><p>أبني التصميم والتطوير مع إطلاعك على التقدم أولًا بأول.</p></div>
+<div class="step"><h3>نراجع ونحسّن</h3><p>نراجع التفاصيل والسرعة والتجاوب قبل الإطلاق.</p></div>
+<div class="step"><h3>نطلق وندعم</h3><p>ينطلق موقعك، وأبقى معك للدعم والتطوير المستمر.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<div class="cta">
+<h2>جاهز نبدأ مشروعك؟</h2>
+<p>أخبرني عن فكرتك، وسأرد عليك بخطة واضحة وخطوات عملية للبدء.</p>
+<a class="btn gold" href="https://www.linkedin.com/in/wdalata42/">تواصل عبر LinkedIn</a>
+<a class="btn ghost" href="mailto:wdalata242@gmail.com">راسلني بالبريد</a>
+</div>
+</section>
+
+<footer>© عبدالله ودالعطا — تصميم وتطوير مواقع الويب<br>خريج علوم الحاسوب وتقنية المعلومات، جامعة النيلين<br>M</footer>
 </div>
 </body>
 </html>
