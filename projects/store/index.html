@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سوقنا | متجر إلكتروني سوداني</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:#f6f7fb;color:#17203a;line-height:1.7}
+header{background:linear-gradient(135deg,#1e3a8a,#0ea5e9);color:#fff;padding:56px 20px;text-align:center}
+h1{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 8px}.sub{opacity:.93;max-width:620px;margin:auto}
+main{max-width:1050px;margin:auto;padding:34px 20px 60px}h2{text-align:center;color:#1e3a8a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(30,58,138,.09)}
+.emoji{font-size:2.4rem}.price{color:#0284c7;font-weight:800;font-size:1.2rem}
+button{background:#1e3a8a;color:#fff;border:0;border-radius:999px;padding:10px 22px;font:inherit;cursor:pointer}
+button:hover{background:#0ea5e9}.badge{background:#fef3c7;color:#92400e;border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:36px;text-align:center}
+#cart{background:#17203a;color:#fff;border-radius:18px;padding:24px;text-align:center;margin-top:34px}
+footer{text-align:center;padding:22px;color:#64748b;font-size:.9rem}
+</style></head><body>
+<header><div style="font-size:3rem">🛒</div><h1>سوقنا</h1>
+<p class="sub">منتجات سودانية أصلية تصلك أينما كنت: عسل، بن، عطور، وحرف يدوية. الدفع عند الاستلام.</p></header>
+<main><h2>منتجات مميزة</h2><div class="grid" id="products"></div>
+<div class="features">
+<div class="card"><div class="emoji">🚚</div><h3>توصيل سريع</h3><p>داخل الخرطوم خلال 24 ساعة، وللولايات خلال 3 أيام.</p></div>
+<div class="card"><div class="emoji">💵</div><h3>الدفع عند الاستلام</h3><p>ادفع نقدًا أو عبر التحويل البنكي عند وصول طلبك.</p></div>
+<div class="card"><div class="emoji">↩️</div><h3>استرجاع سهل</h3><p>استبدال أو استرجاع خلال 7 أيام دون أسئلة.</p></div>
+</div>
+<div id="cart">🧺 سلة التسوق: <b id="count">0</b> منتج – الإجمالي <b id="total">0</b> ج.س</div>
+</main><footer>سوقنا – متجر تجريبي من تصميم أبو أريام</footer>
+<script>
+const items=[["🍯","عسل سدر طبيعي 500غ",12000,"الأكثر مبيعًا"],["☕","بن سوداني فاخر 1كغ",8500,""],["🌿","زيت سمسم معصور على البارد",6000,"جديد"],["🧺","سلة خوص يدوية",4500,""],["🪔","بخور سوداني معتّق",7000,""],["👞","مركوب جلد طبيعي",15000,"كمية محدودة"]];
+let count=0,total=0;
+document.getElementById('products').innerHTML=items.map((p,i)=>`<div class="card"><div class="emoji">${p[0]}</div>${p[3]?`<span class="badge">${p[3]}</span>`:''}<h3>${p[1]}</h3><p class="price">${p[2].toLocaleString('ar-EG')} ج.س</p><button onclick="add(${p[2]})">أضف إلى السلة</button></div>`).join('');
+function add(price){count++;total+=price;document.getElementById('count').textContent=count;document.getElementById('total').textContent=total.toLocaleString('ar-EG');}
+</script></body></html>
